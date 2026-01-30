@@ -394,7 +394,7 @@ class _rsvpPageState extends State<rsvpPage> {
                       ),
                       const SizedBox(height: 30),
                       const Text(
-                        "Confirm your participation in CodePunk V.1\nand get ready for an unforgettable experience!",
+                        "Confirm your participation in Prompt-a-thon\nand get ready for an unforgettable experience!",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.orangeAccent,
