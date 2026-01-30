@@ -1,22 +1,29 @@
-import 'package:codepunk/Mode/Admin/AdminPage.dart';
-import 'package:codepunk/Mode/User/Pages/RSVP.dart';
-import 'package:codepunk/welcomePage.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-import 'Mode/Admin/AdminStart.dart';
 import 'firebase_options.dart';
+import 'package:codepunk/welcomePage.dart';
 
-// ...
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(
-      MaterialApp(
+
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Adminstart(),
-    ),
-  ); //runApp
+
+      // ✅ USER ENTRY POINT
+      home: WelcomePage(),
+    );
+  }
 }
