@@ -1,5 +1,6 @@
 
-# < CodePunk V.1 >
+# < Promptathon
+    >
 
 This is a Andorid and Web Application for a Mini Hackathon named " < CodePunk V.1 > "  organised By Droid Club form GLA University.
 
