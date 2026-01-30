@@ -1,6 +1,6 @@
-/*import 'dart:async';
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:codepunk/Mode/User/Pages/RiddlePage.dart';
+import 'package:promptathon/Mode/User/Pages/RiddlePage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -220,7 +220,7 @@ class _rsvpPageState extends State<rsvpPage> {
                               ),
                               const SizedBox(height: 40),
                               const Text(
-                                "Confirm your participation in CodePunk V.1 and get ready for an unforgettable experience! By proceeding, you're officially joining the Droid Club event.",
+                                "Confirm your participation in Prompt-a-thon and get ready for an unforgettable experience! By proceeding, you're officially joining the IEEE Student Branch event.",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 18,
@@ -268,173 +268,173 @@ class _rsvpPageState extends State<rsvpPage> {
     _timer?.cancel();
     super.dispose();
   }
-}*/
-import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:promptathon/Mode/User/Pages/RiddlePage.dart';
-
-class rsvpPage extends StatefulWidget {
-  const rsvpPage({super.key});
-
-  @override
-  State<rsvpPage> createState() => _rsvpPageState();
 }
+// import 'dart:async';
+// import 'package:flutter/material.dart';
+// import 'package:promptathon/Mode/User/Pages/RiddlePage.dart';
 
-class _rsvpPageState extends State<rsvpPage> {
-  Duration remainingTime = const Duration(minutes: 10);
-  Timer? _timer;
+// class rsvpPage extends StatefulWidget {
+//   const rsvpPage({super.key});
 
-  @override
-  void initState() {
-    super.initState();
-    _startCountdown();
-  }
+//   @override
+//   State<rsvpPage> createState() => _rsvpPageState();
+// }
 
-  void _startCountdown() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (remainingTime.inSeconds > 0) {
-        setState(() {
-          remainingTime =
-              Duration(seconds: remainingTime.inSeconds - 1);
-        });
-      } else {
-        timer.cancel();
-      }
-    });
-  }
+// class _rsvpPageState extends State<rsvpPage> {
+//   Duration remainingTime = const Duration(minutes: 10);
+//   Timer? _timer;
 
-  String formatDuration(Duration duration) {
-    final minutes =
-        (duration.inMinutes % 60).toString().padLeft(2, '0');
-    final seconds =
-        (duration.inSeconds % 60).toString().padLeft(2, '0');
-    return "00:$minutes:$seconds";
-  }
+//   @override
+//   void initState() {
+//     super.initState();
+//     _startCountdown();
+//   }
 
-  void _handleRSVP() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const RiddlePage()),
-    );
-  }
+//   void _startCountdown() {
+//     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+//       if (remainingTime.inSeconds > 0) {
+//         setState(() {
+//           remainingTime =
+//               Duration(seconds: remainingTime.inSeconds - 1);
+//         });
+//       } else {
+//         timer.cancel();
+//       }
+//     });
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
-      child: Scaffold(
-        body: Container(
-          padding: const EdgeInsets.all(20),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xFF121212),
-                Color(0xFF2E2E2E),
-                Color(0xFF373737),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  "RSVP",
-                  style: TextStyle(
-                    fontSize: 48,
-                    color: Colors.cyanAccent,
-                    fontFamily: 'Orbitron',
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 30),
-                Container(
-                  width: 400,
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.cyanAccent),
-                    borderRadius: BorderRadius.circular(30),
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.black.withOpacity(0.8),
-                        Colors.blueGrey.withOpacity(0.3),
-                      ],
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.access_time,
-                            color: Colors.cyanAccent,
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            "Event Starts In :",
-                            style: TextStyle(
-                              color: Colors.cyanAccent,
-                              fontSize: 20,
-                              fontFamily: 'Orbitron',
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(
-                            formatDuration(remainingTime),
-                            style: const TextStyle(
-                              color: Colors.cyanAccent,
-                              fontSize: 20,
-                              fontFamily: 'Orbitron',
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 30),
-                      const Text(
-                        "Confirm your participation in Prompt-a-thon\nand get ready for an unforgettable experience!",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.orangeAccent,
-                          fontSize: 16,
-                          fontFamily: 'RobotoMono',
-                        ),
-                      ),
-                      const SizedBox(height: 40),
-                      ElevatedButton(
-                        onPressed: _handleRSVP,
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(220, 55),
-                          backgroundColor: Colors.cyanAccent,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(28),
-                          ),
-                        ),
-                        child: const Text(
-                          "I, RSVP",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 18,
-                            fontFamily: 'Orbitron',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+//   String formatDuration(Duration duration) {
+//     final minutes =
+//         (duration.inMinutes % 60).toString().padLeft(2, '0');
+//     final seconds =
+//         (duration.inSeconds % 60).toString().padLeft(2, '0');
+//     return "00:$minutes:$seconds";
+//   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-}
+//   void _handleRSVP() {
+//     Navigator.pushReplacement(
+//       context,
+//       MaterialPageRoute(builder: (context) => const RiddlePage()),
+//     );
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return WillPopScope(
+//       onWillPop: () async => false,
+//       child: Scaffold(
+//         body: Container(
+//           padding: const EdgeInsets.all(20),
+//           decoration: const BoxDecoration(
+//             gradient: LinearGradient(
+//               colors: [
+//                 Color(0xFF121212),
+//                 Color(0xFF2E2E2E),
+//                 Color(0xFF373737),
+//               ],
+//               begin: Alignment.topLeft,
+//               end: Alignment.bottomRight,
+//             ),
+//           ),
+//           child: Center(
+//             child: Column(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 const Text(
+//                   "RSVP",
+//                   style: TextStyle(
+//                     fontSize: 48,
+//                     color: Colors.cyanAccent,
+//                     fontFamily: 'Orbitron',
+//                     fontWeight: FontWeight.bold,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 30),
+//                 Container(
+//                   width: 400,
+//                   padding: const EdgeInsets.all(24),
+//                   decoration: BoxDecoration(
+//                     border: Border.all(color: Colors.cyanAccent),
+//                     borderRadius: BorderRadius.circular(30),
+//                     gradient: LinearGradient(
+//                       colors: [
+//                         Colors.black.withOpacity(0.8),
+//                         Colors.blueGrey.withOpacity(0.3),
+//                       ],
+//                     ),
+//                   ),
+//                   child: Column(
+//                     children: [
+//                       Row(
+//                         mainAxisAlignment: MainAxisAlignment.center,
+//                         children: [
+//                           const Icon(
+//                             Icons.access_time,
+//                             color: Colors.cyanAccent,
+//                           ),
+//                           const SizedBox(width: 10),
+//                           const Text(
+//                             "Event Starts In :",
+//                             style: TextStyle(
+//                               color: Colors.cyanAccent,
+//                               fontSize: 20,
+//                               fontFamily: 'Orbitron',
+//                             ),
+//                           ),
+//                           const SizedBox(width: 10),
+//                           Text(
+//                             formatDuration(remainingTime),
+//                             style: const TextStyle(
+//                               color: Colors.cyanAccent,
+//                               fontSize: 20,
+//                               fontFamily: 'Orbitron',
+//                             ),
+//                           ),
+//                         ],
+//                       ),
+//                       const SizedBox(height: 30),
+//                       const Text(
+//                         "Confirm your participation in Prompt-a-thon\nand get ready for an unforgettable experience!",
+//                         textAlign: TextAlign.center,
+//                         style: TextStyle(
+//                           color: Colors.orangeAccent,
+//                           fontSize: 16,
+//                           fontFamily: 'RobotoMono',
+//                         ),
+//                       ),
+//                       const SizedBox(height: 40),
+//                       ElevatedButton(
+//                         onPressed: _handleRSVP,
+//                         style: ElevatedButton.styleFrom(
+//                           minimumSize: const Size(220, 55),
+//                           backgroundColor: Colors.cyanAccent,
+//                           shape: RoundedRectangleBorder(
+//                             borderRadius: BorderRadius.circular(28),
+//                           ),
+//                         ),
+//                         child: const Text(
+//                           "I, RSVP",
+//                           style: TextStyle(
+//                             color: Colors.black,
+//                             fontSize: 18,
+//                             fontFamily: 'Orbitron',
+//                           ),
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+
+//   @override
+//   void dispose() {
+//     _timer?.cancel();
+//     super.dispose();
+//   }
+// }

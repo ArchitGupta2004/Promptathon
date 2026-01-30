@@ -26,60 +26,60 @@ class _RiddlePageState extends State<RiddlePage> {
   void initState() {
     super.initState();
     fetchRiddle();
-    // fetchEndTime();
+    fetchEndTime();
   }
 
-  // @override
-  // void dispose() {
-  //   countdownTimer?.cancel();
-  //   super.dispose();
-  // }
+  @override
+  void dispose() {
+    countdownTimer?.cancel();
+    super.dispose();
+  }
 
-  // Future<void> fetchEndTime() async {
-  //   try {
-  //     DocumentSnapshot snapshot = await FirebaseFirestore.instance
-  //         .collection('eventTiming')
-  //         .doc('1sVOLXflwzOlTM8ZrhYt')
-  //         .get();
+  Future<void> fetchEndTime() async {
+    try {
+      DocumentSnapshot snapshot = await FirebaseFirestore.instance
+          .collection('eventTiming')
+          .doc('1sVOLXflwzOlTM8ZrhYt')
+          .get();
 
-  //     if (snapshot.exists) {
-  //       Timestamp firestoreEndTime = snapshot['startTime'];
-  //       DateTime time = firestoreEndTime.toDate();
-  //       endTime = time.add(const Duration(minutes: 20));
+      if (snapshot.exists) {
+        Timestamp firestoreEndTime = snapshot['startTime'];
+        DateTime time = firestoreEndTime.toDate();
+        endTime = time.add(const Duration(minutes: 20));
 
-  //       startCountdown();
-  //     } else {
-  //       setState(() {
-  //         errorMessage = 'Countdown end time not found.';
-  //       });
-  //     }
-  //   } catch (e) {
-  //     setState(() {
-  //       errorMessage = 'Error fetching countdown: $e';
-  //     });
-  //   }
-  // }
+        startCountdown();
+      } else {
+        setState(() {
+          errorMessage = 'Countdown end time not found.';
+        });
+      }
+    } catch (e) {
+      setState(() {
+        errorMessage = 'Error fetching countdown: $e';
+      });
+    }
+  }
 
-  // void startCountdown() {
-  //   if (endTime == null) return;
+  void startCountdown() {
+    if (endTime == null) return;
 
-  //   countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-  //     final now = DateTime.now();
-  //     final remaining = endTime!.difference(now);
+    countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      final now = DateTime.now();
+      final remaining = endTime!.difference(now);
 
-  //     if (remaining.isNegative) {
-  //       timer.cancel();
-  //       Navigator.pushReplacement(
-  //         context,
-  //         MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
-  //       );
-  //     } else {
-  //       setState(() {
-  //         countdownDuration = remaining;
-  //       });
-  //     }
-  //   });
-  // }
+      if (remaining.isNegative) {
+        timer.cancel();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
+        );
+      } else {
+        setState(() {
+          countdownDuration = remaining;
+        });
+      }
+    });
+  }
 
   Future<void> fetchRiddle() async {
     try {
@@ -110,42 +110,42 @@ class _RiddlePageState extends State<RiddlePage> {
     }
   }
 
-  // void checkAnswer() {
-  //   if (userAnswer.trim().toLowerCase() == correctAnswer?.toLowerCase()) {
-  //     Navigator.pushReplacement(
-  //       context,
-  //       MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
-  //     );
-  //   } else {
-  //     setState(() {
-  //       errorMessage = 'Incorrect answer. Try again!';
-  //     });
-  //   }
-  // }
-
   void checkAnswer() {
-  if (correctAnswer == null) return;
-
-  if (userAnswer.trim().toLowerCase() ==
-      correctAnswer!.trim().toLowerCase()) {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
-    );
-  } else {
-    setState(() {
-      errorMessage = 'Incorrect answer. Try again!';
-    });
+    if (userAnswer.trim().toLowerCase() == correctAnswer?.toLowerCase()) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
+      );
+    } else {
+      setState(() {
+        errorMessage = 'Incorrect answer. Try again!';
+      });
+    }
   }
-}
+
+//   void checkAnswer() {
+//   if (correctAnswer == null) return;
+
+//   if (userAnswer.trim().toLowerCase() ==
+//       correctAnswer!.trim().toLowerCase()) {
+//     Navigator.pushReplacement(
+//       context,
+//       MaterialPageRoute(builder: (context) => const ProblemStatementPage()),
+//     );
+//   } else {
+//     setState(() {
+//       errorMessage = 'Incorrect answer. Try again!';
+//     });
+//   }
+// }
 
   
 
-  // String formatTime(Duration duration) {
-  //   String minutes = duration.inMinutes.toString().padLeft(2, '0');
-  //   String seconds = (duration.inSeconds % 60).toString().padLeft(2, '0');
-  //   return "$minutes:$seconds";
-  // }
+  String formatTime(Duration duration) {
+    String minutes = duration.inMinutes.toString().padLeft(2, '0');
+    String seconds = (duration.inSeconds % 60).toString().padLeft(2, '0');
+    return "$minutes:$seconds";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -201,16 +201,16 @@ class _RiddlePageState extends State<RiddlePage> {
                 ),
                 child: Column(
                   children: [
-                    // Text(
-                    //   "Time Remaining: ${formatTime(countdownDuration)}",
-                    //   style: const TextStyle(
-                    //     fontSize: 24,
-                    //     fontWeight: FontWeight.bold,
-                    //     color: Colors.red,
-                    //     fontFamily: 'Orbitron',
-                    //   ),
-                    // ),
-                    // const SizedBox(height: 20),
+                    Text(
+                      "Time Remaining: ${formatTime(countdownDuration)}",
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red,
+                        fontFamily: 'Orbitron',
+                      ),
+                    ),
+                    const SizedBox(height: 20),
                     Text(
                       question ?? 'Loading question...',
                       textAlign: TextAlign.center,
