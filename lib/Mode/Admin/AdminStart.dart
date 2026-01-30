@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:codepunk/Mode/Admin/AdminPage.dart';
+import 'package:promptathon/Mode/Admin/AdminPage.dart';
 
 class Adminstart extends StatefulWidget {
   Adminstart({super.key});
