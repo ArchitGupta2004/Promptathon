@@ -1,6 +1,6 @@
 
 # < Promptathon >
-    >
+    
 
 This is a  Web Application for a Mini Hackathon named " < Promptathon > "Organised by  IEEE GLAU STUDENT BRANCH.
 
