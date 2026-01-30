@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:codepunk/Mode/User/Pages/EventEndPage.dart';
+import 'package:promptathon/Mode/User/Pages/EventEndPage.dart';
 import 'package:flutter/material.dart';
 
 class GlobalCountDown extends StatefulWidget {
