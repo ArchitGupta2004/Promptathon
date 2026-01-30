@@ -158,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _emailController,
                   decoration: const InputDecoration(
                     labelStyle: TextStyle(color: Colors.white),
-                    hintText: "Team001@droid.com",
+                    hintText: "Team001@ieee.in",
                     labelText: 'Email',
                     filled: true,
                     fillColor: Color(0xFF1A1A1A),
