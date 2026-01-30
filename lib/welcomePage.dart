@@ -44,17 +44,17 @@ class WelcomePage extends StatelessWidget {
                 const SizedBox(height: 10),
 
                 const Text(
-                  "CODEPUNK",
+                  "PROMPT-A-THON",
                   style: TextStyle(
                     color: Colors.cyanAccent,
-                    fontSize: 46,
+                    fontSize: 40,
                     letterSpacing: 10,
                   ),
                 ),
                 const SizedBox(height: 10),
 
                 const Text(
-                  "A tech revolution awaits you.",
+                  "“Think Smart. Prompt Smarter.",
                   style: TextStyle(color: Colors.white70, fontSize: 18),
                 ),
                 const SizedBox(height: 40),
@@ -80,7 +80,7 @@ class WelcomePage extends StatelessWidget {
                     ),
                   ),
                   child: const Text(
-                    "Get Started (User)",
+                    "User Login",
                     style: TextStyle(
                       fontSize: 18,
                       color: Colors.black,
@@ -126,7 +126,7 @@ class WelcomePage extends StatelessWidget {
 
                 const SizedBox(height: 20),
                 const Text(
-                  "Powered by Droid Club",
+                  "Powered by IEEE Student Branch",
                   style: TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
